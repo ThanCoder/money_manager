@@ -1,7 +1,6 @@
 import 'package:dart_core_extensions/dart_core_extensions.dart';
 import 'package:dual_store/dual_store.dart';
 import 'package:intl/intl.dart';
-import 'package:money_manager/core/datetime_x.dart';
 import 'package:money_manager/core/types/weight_unit.dart';
 
 class RubberSellRecordAdapter extends IDuBinaryMetaAdapter<RubberSellRecord> {

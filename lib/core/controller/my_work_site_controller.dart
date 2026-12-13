@@ -26,7 +26,7 @@ class MyWorkSiteController extends IController {
     //   fetchList();
     // });
     if (Platform.isAndroid) {
-      final pkg = ThanPkgAndroid.getInstance.storagePermissionHandler;
+      final pkg = ThanPkgAndroid.instance.storagePermissionHandler;
       if (!await pkg.isStoragePermissionGranted()) {
         await pkg.requestStoragePermission();
         return;

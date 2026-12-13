@@ -29,7 +29,7 @@ class AppUtil {
 
     _cacheDir = await getApplicationCacheDirectory();
     if (Platform.isLinux) {
-      _configDir = (await ThanPkgLinux.getInstance.pathHandler
+      _configDir = (await ThanPkgLinux.instance.pathHandler
           .getApplicationConfigDirectory())!;
     }
     if (Platform.isAndroid) {
@@ -61,7 +61,7 @@ class AppUtil {
 
   String getPlatformExternalConfigPath([String? name]) {
     if (Platform.isAndroid) {
-      final p = ThanPkgAndroid.getInstance.pathHandler.getDeviceStoragePath();
+      final p = ThanPkgAndroid.instance.pathHandler.getDeviceStoragePath();
       final dir = Directory(p.join('Download').join(appName));
       if (!dir.existsSync()) {
         dir.createSync(recursive: true);

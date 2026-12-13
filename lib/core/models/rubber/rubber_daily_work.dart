@@ -1,7 +1,6 @@
 import 'package:dart_core_extensions/dart_core_extensions.dart';
 import 'package:dual_store/dual_store.dart';
 import 'package:intl/intl.dart';
-import 'package:money_manager/core/datetime_x.dart';
 
 class RubberDailyWorkAdapter extends IDuBinaryMetaAdapter<RubberDailyWork> {
   @override
@@ -38,7 +37,7 @@ class RubberDailyWork extends IDuModel {
   final bool paid;
 
   String get date {
-    if (endWorkTime.isToday) return 'Today';
+    if (endWorkTime.today) return 'Today';
     final d = endWorkTime;
     return '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
   }

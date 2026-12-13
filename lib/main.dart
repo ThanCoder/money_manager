@@ -22,11 +22,11 @@ void main() async {
   await AppUtil.instance.init();
 
   if (Platform.isLinux) {
-    await ThanPkgLinux.getInstance.window.setWindowSize(
+    await ThanPkgLinux.instance.window.setWindowSize(
       width: 400,
       height: 600,
     );
-    await ThanPkgLinux.getInstance.window.setWindowTitle(
+    await ThanPkgLinux.instance.window.setWindowTitle(
       AppUtil.instance.appName,
     );
   }

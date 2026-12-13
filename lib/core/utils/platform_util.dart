@@ -7,23 +7,23 @@ import 'package:than_pkg_linux/than_pkg_linux.dart';
 class PlatformUtil {
   static Future<void> launchUrl(String url) async {
     if (Platform.isLinux) {
-      await ThanPkgLinux.getInstance.launcher.launchUrl(url);
+      await ThanPkgLinux.instance.launcher.launchUrl(url);
       return;
     }
     if (Platform.isAndroid) {
-      await ThanPkgAndroid.getInstance.launchHandler.launchUrl(url);
+      await ThanPkgAndroid.instance.launchHandler.launchUrl(url);
       return;
     }
   }
 
   static Future<String> getOutPath(String name) async {
     if (Platform.isLinux) {
-      final p = await ThanPkgLinux.getInstance.pathHandler
+      final p = await ThanPkgLinux.instance.pathHandler
           .getDownloadsDirectory();
       return p!.join(name);
     }
     if (Platform.isAndroid) {
-      return ThanPkgAndroid.getInstance.pathHandler.getDownloadPath().join(
+      return ThanPkgAndroid.instance.pathHandler.getDownloadPath().join(
         name,
       );
     }
@@ -35,12 +35,12 @@ class PlatformUtil {
     if (Platform.isLinux) {
       return Platform.environment['HOME'] ?? '';
     }
-    return ThanPkgAndroid.getInstance.pathHandler.getDeviceStoragePath();
+    return ThanPkgAndroid.instance.pathHandler.getDeviceStoragePath();
   }
 
   static Future<bool> reqStoragePermission() async {
     if (Platform.isAndroid) {
-      final pkg = ThanPkgAndroid.getInstance.storagePermissionHandler;
+      final pkg = ThanPkgAndroid.instance.storagePermissionHandler;
       if (!await pkg.isStoragePermissionGranted()) {
         await pkg.requestStoragePermission();
         return false;
