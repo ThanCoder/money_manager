@@ -121,37 +121,41 @@ class _RubberSellHomePageState extends State<RubberSellHomePage> {
 
             SliverPadding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              sliver: StreamBuilder(
-                stream: sellCon.events.whereType<RubberSellRecordDataChanged>(),
-                builder: (context, asyncSnapshot) {
-                  if (sellCon.list.isEmpty) {
-                    return SliverToBoxAdapter(
-                      child: Center(child: Text('စာရင်း မရှိပါ....')),
-                    );
-                  }
-                  return SliverList.builder(
-                    itemCount: sellCon.list.length,
-                    itemBuilder: (context, index) {
-                      final item = sellCon.list[index];
-                      return GestureDetector(
-                        onTap: () => showDetail(item),
-                        onLongPress: () => showItemMenu(item),
-                        onSecondaryTap: () => showItemMenu(item),
-                        child: Padding(
-                          padding: const EdgeInsets.only(bottom: 12),
-                          child: _SellRecordCard(record: item),
-                        ),
-                      );
-                    },
-                  );
-                },
-              ),
+              sliver: _listWidget(),
             ),
 
             const SliverToBoxAdapter(child: SizedBox(height: 100)),
           ],
         ),
       ),
+    );
+  }
+
+  StreamBuilder<RubberSellRecordDataChanged> _listWidget() {
+    return StreamBuilder(
+      stream: sellCon.events.whereType<RubberSellRecordDataChanged>(),
+      builder: (context, asyncSnapshot) {
+        if (sellCon.list.isEmpty) {
+          return SliverToBoxAdapter(
+            child: Center(child: Text('စာရင်း မရှိပါ....')),
+          );
+        }
+        return SliverList.builder(
+          itemCount: sellCon.list.length,
+          itemBuilder: (context, index) {
+            final item = sellCon.list[index];
+            return GestureDetector(
+              onTap: () => showDetail(item),
+              onLongPress: () => showItemMenu(item),
+              onSecondaryTap: () => showItemMenu(item),
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: _SellRecordCard(record: item),
+              ),
+            );
+          },
+        );
+      },
     );
   }
 }
@@ -353,7 +357,7 @@ class _SellRecordCard extends StatelessWidget {
                 ),
 
                 Text(
-                  _money(record.sellMoney),
+                  _money(record.workerSellMoney),
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,

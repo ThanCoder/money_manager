@@ -54,6 +54,7 @@ class RubberSellRecordController extends IController {
       list.removeAt(index);
     }
     await box.deleteById(work.generatedId);
+    list.sortDate();
     addEvent(RubberSellRecordDataChanged());
   }
 
@@ -63,6 +64,7 @@ class RubberSellRecordController extends IController {
       list[index] = work;
     }
     await box.updateById(generatedId, value: work);
+    list.sortDate();
     addEvent(RubberSellRecordDataChanged());
   }
 }

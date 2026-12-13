@@ -118,9 +118,9 @@ extension RubberSellRecordListX on List<RubberSellRecord> {
   void sortDate({bool newest = true}) {
     sort((a, b) {
       if (newest) {
-        return b.date.compareTo(a.date);
-      } else {
         return a.date.compareTo(b.date);
+      } else {
+        return b.date.compareTo(a.date);
       }
     });
   }
