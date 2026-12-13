@@ -46,13 +46,18 @@ class _DailyWorkListState extends State<DailyWorkList> {
                 ),
                 const Spacer(),
                 // TextButton(onPressed: viewAll, child: const Text('View All')),
-                Text(
-                  'Records ${con.list.length}',
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: .bold,
-                    color: context.colorScheme.onSurface,
-                  ),
+                StreamBuilder(
+                  stream: con.events.whereType<RubberSiteDataChanged>(),
+                  builder: (context, asyncSnapshot) {
+                    return Text(
+                      'Records ${con.list.length}',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: .bold,
+                        color: context.colorScheme.onSurface,
+                      ),
+                    );
+                  },
                 ),
               ],
             ),
