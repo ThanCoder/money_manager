@@ -16,7 +16,7 @@ class MyWorkSiteDeleted extends IControllerEvent {
 class MyWorkSiteController extends IController {
   final db = DB.store;
   List<MyWorkSite> list = [];
-  final map = <String,MyWorkSite>{};
+  final map = <String, MyWorkSite>{};
 
   DuBox<MyWorkSite> get _box => db.getBox<MyWorkSite>();
 
@@ -43,6 +43,12 @@ class MyWorkSiteController extends IController {
     list.sort((a, b) {
       if (a.type == .saving && b.type != .saving) return -1;
       if (b.type == .saving && a.type != .saving) return 1;
+      if (a.type == .saving && b.type == .saving) {
+        return b.createDate.compareTo(a.createDate);
+      }
+      if (a.type == .rubber && b.type == .rubber) {
+        return b.createDate.compareTo(a.createDate);
+      }
       return 0;
     });
     for (var val in list) {

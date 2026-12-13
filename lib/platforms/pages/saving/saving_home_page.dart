@@ -140,6 +140,9 @@ class _SavingHomePageState extends State<SavingHomePage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    // final colorScheme = theme.colorScheme;
+
     return Scaffold(
       body: StreamBuilder(
         stream: con.events.whereType<SavingDataChanged>(),
@@ -147,25 +150,33 @@ class _SavingHomePageState extends State<SavingHomePage> {
           if (con.isLoading) {
             return Center(child: Loader.random());
           }
+
           return CustomScrollView(
-            physics: AlwaysScrollableScrollPhysics(),
+            physics: const AlwaysScrollableScrollPhysics(),
             slivers: [
               SliverAppBar(
-                snap: true,
                 floating: true,
-                pinned: false,
+                snap: true,
+                title: Text(
+                  site.title,
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
                 actions: [
                   if (TPlatform.isDesktop)
                     IconButton(
                       onPressed: init,
-                      icon: Icon(Icons.refresh_outlined),
+                      icon: const Icon(Icons.refresh_outlined),
+                      tooltip: 'Refresh',
                     ),
                 ],
               ),
 
-              SliverList.list(children: [_header]),
+              SliverToBoxAdapter(child: _header),
+
               SliverPadding(
-                padding: .symmetric(vertical: 10, horizontal: 15),
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                 sliver: _transList(con.list),
               ),
             ],
@@ -178,7 +189,6 @@ class _SavingHomePageState extends State<SavingHomePage> {
   Row _appbar() {
     return Row(
       children: [
-        // SizedBox(width: 80),
         Container(
           width: 52,
           height: 52,
@@ -189,12 +199,10 @@ class _SavingHomePageState extends State<SavingHomePage> {
           child: Icon(
             site.type.typeIcon,
             color: colorScheme.onPrimaryContainer,
-            size: 28,
+            size: 27,
           ),
         ),
-
         const SizedBox(width: 14),
-
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -207,7 +215,7 @@ class _SavingHomePageState extends State<SavingHomePage> {
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: 3),
               Text(
                 site.type.typeName,
                 style: theme.textTheme.bodyMedium?.copyWith(
@@ -223,42 +231,67 @@ class _SavingHomePageState extends State<SavingHomePage> {
 
   Widget get _header {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
       child: Column(
-        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const SizedBox(height: 24),
           _appbar(),
+
           const SizedBox(height: 24),
-          // Balance
+
+          // Balance Card
           Container(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(22),
             decoration: BoxDecoration(
               color: colorScheme.primaryContainer,
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(22),
             ),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'Current Balance',
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    color: colorScheme.onPrimaryContainer,
-                  ),
+                Row(
+                  children: [
+                    Icon(
+                      Icons.account_balance_wallet_outlined,
+                      size: 19,
+                      color: colorScheme.onPrimaryContainer,
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      'Current Balance',
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: colorScheme.onPrimaryContainer,
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 6),
+
+                const SizedBox(height: 14),
+
                 Text(
                   '${formatMoney(currentBlance(con.list))} MMK',
                   style: theme.textTheme.headlineMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: colorScheme.onPrimaryContainer,
+                    letterSpacing: -0.5,
+                  ),
+                ),
+
+                const SizedBox(height: 5),
+
+                Text(
+                  'Your current savings balance',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: colorScheme.onPrimaryContainer.withValues(
+                      alpha: 0.75,
+                    ),
                   ),
                 ),
               ],
             ),
           ),
 
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
 
           Row(
             children: [
@@ -266,34 +299,41 @@ class _SavingHomePageState extends State<SavingHomePage> {
                 child: _ActionButton(
                   icon: Icons.add_circle_outline,
                   label: 'Income',
+                  isIncome: true,
                   onTap: () => addTranscation(.income),
                 ),
               ),
-
               const SizedBox(width: 12),
-
               Expanded(
                 child: _ActionButton(
                   icon: Icons.remove_circle_outline,
                   label: 'Expense',
+                  isIncome: false,
                   onTap: () => addTranscation(.expense),
                 ),
               ),
             ],
           ),
 
-          // const SizedBox(height: 12),
+          const SizedBox(height: 24),
 
-          // OutlinedButton.icon(
-          //   onPressed: () {
-          //     // Open transactions
-          //   },
-          //   icon: const Icon(Icons.receipt_long_outlined),
-          //   label: const Text('View Transactions'),
-          //   style: OutlinedButton.styleFrom(
-          //     minimumSize: const Size.fromHeight(50),
-          //   ),
-          // ),
+          Row(
+            children: [
+              Text(
+                'Transactions',
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const Spacer(),
+              Text(
+                '${con.list.length} records',
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );
@@ -302,71 +342,129 @@ class _SavingHomePageState extends State<SavingHomePage> {
   Widget _transList(List<MoneyTransaction> list) {
     if (list.isEmpty) {
       return SliverToBoxAdapter(
-        child: Center(
-          child: Text(
-            'စာရင်း မရှိပါ...',
-            style: TextStyle(fontSize: 18, fontWeight: .w600),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 48),
+          child: Center(
+            child: Column(
+              children: [
+                Icon(
+                  Icons.receipt_long_outlined,
+                  size: 42,
+                  color: colorScheme.onSurfaceVariant,
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  'စာရင်း မရှိပါ...',
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    color: colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       );
     }
-    return SliverList.builder(
+
+    return SliverList.separated(
       itemCount: list.length,
-      itemBuilder: (context, index) => _transListItem(list[index]),
+      itemBuilder: (context, index) {
+        return _transListItem(list[index]);
+      },
+      separatorBuilder: (context, index) {
+        return const SizedBox(height: 8);
+      },
     );
   }
 
   Widget _transListItem(MoneyTransaction trans) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
     final isIncome = trans.isIncome;
 
-    return GestureDetector(
-      onLongPress: () => showItemMenu(trans),
-      onSecondaryTap: () => showItemMenu(trans),
-      onTap: () => showItemDetail(trans),
-      child: Card(
-        margin: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
-        elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-          side: BorderSide(color: Colors.grey.withValues(alpha: 0.2)),
-        ),
-        child: ListTile(
-          leading: CircleAvatar(
-            backgroundColor: Colors.blue.withValues(alpha: 0.1),
-            child: Icon(
-              trans.category.icon,
-              color: isIncome ? Colors.green : Colors.blueGrey,
-            ),
-          ),
-          title: Text(
-            trans.title,
-            style: const TextStyle(fontWeight: FontWeight.w600),
-          ),
-          subtitle: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    final statusColor = isIncome
+        ? (theme.brightness == Brightness.dark
+              ? const Color(0xFF81C995)
+              : const Color(0xFF27834A))
+        : (theme.brightness == Brightness.dark
+              ? const Color(0xFFFF8A80)
+              : const Color(0xFFD13B36));
+
+    return Material(
+      color: colorScheme.surfaceContainerLow,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: () => showItemDetail(trans),
+        onLongPress: () => showItemMenu(trans),
+        onSecondaryTap: () => showItemMenu(trans),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          child: Row(
             children: [
-              Text(
-                trans.description.isNotEmpty
-                    ? trans.description
-                    : trans.category.name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(color: Colors.grey[600], fontSize: 13),
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: statusColor.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Icon(trans.category.icon, color: statusColor, size: 22),
               ),
-              const SizedBox(height: 2),
-              Text(
-                trans.dateLabel, // ရက်စွဲ Label ထည့်ထားခြင်း
-                style: TextStyle(color: Colors.grey[400], fontSize: 11),
+
+              const SizedBox(width: 12),
+
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      trans.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      trans.description.isNotEmpty
+                          ? trans.description
+                          : trans.category.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      trans.dateLabel,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: colorScheme.onSurfaceVariant.withValues(
+                          alpha: 0.7,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(width: 8),
+
+              Flexible(
+                child: Text(
+                  '${isIncome ? '+' : '-'}${formatMoney(trans.amount)} ကျပ်',
+                  textAlign: TextAlign.end,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: statusColor,
+                  ),
+                ),
               ),
             ],
-          ),
-          trailing: Text(
-            '${isIncome ? '+' : '-'}${formatMoney(trans.amount)} ကျပ်',
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: isIncome ? Colors.green : Colors.red,
-              fontSize: 15,
-            ),
           ),
         ),
       ),
@@ -378,20 +476,52 @@ class _ActionButton extends StatelessWidget {
   final IconData icon;
   final String label;
   final VoidCallback onTap;
+  final bool isIncome;
 
   const _ActionButton({
     required this.icon,
     required this.label,
     required this.onTap,
+    required this.isIncome,
   });
 
   @override
   Widget build(BuildContext context) {
-    return FilledButton.tonalIcon(
-      onPressed: onTap,
-      icon: Icon(icon),
-      label: Text(label),
-      style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(50)),
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    final color = isIncome
+        ? isDark
+              ? const Color(0xFF81C995)
+              : const Color(0xFF27834A)
+        : isDark
+        ? const Color(0xFFFF8A80)
+        : const Color(0xFFD13B36);
+
+    return Material(
+      color: color.withValues(alpha: 0.12),
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(14),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, color: color, size: 21),
+              const SizedBox(width: 9),
+              Text(
+                label,
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: color,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

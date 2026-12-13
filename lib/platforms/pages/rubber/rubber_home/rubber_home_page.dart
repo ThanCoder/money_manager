@@ -60,11 +60,6 @@ class _RubberHomePageState extends State<RubberHomePage> {
 
             DailyWorkHeader(site: widget.site),
 
-            // SliverPadding(
-            //   padding: const EdgeInsets.all(16),
-            //   sliver: _header(theme),
-            // ),
-
             // Daily work list
             DailyWorkList(site: widget.site),
             SliverToBoxAdapter(child: SizedBox(height: 90)),

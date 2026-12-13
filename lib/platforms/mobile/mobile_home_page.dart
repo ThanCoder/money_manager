@@ -5,6 +5,7 @@ import 'package:money_manager/core/controller/my_work_site_controller.dart';
 import 'package:money_manager/core/models/worker/my_work_site.dart';
 import 'package:money_manager/core/utils/app_util.dart';
 import 'package:money_manager/platforms/components/menu/new_work_site_sheet.dart';
+import 'package:money_manager/platforms/mobile/money_home_menu.dart';
 import 'package:money_manager/routes.dart';
 import 'package:money_manager/ui/dialog/confirm_alert_dialog.dart';
 
@@ -59,6 +60,10 @@ class _MobileHomePageState extends State<MobileHomePage> {
     await con.delete(site);
   }
 
+  void _showMenu() {
+    MoneyHomeMenu.show(context);
+  }
+
   ColorScheme get col => Theme.of(context).colorScheme;
 
   @override
@@ -72,6 +77,10 @@ class _MobileHomePageState extends State<MobileHomePage> {
               onPressed: con.fetchList,
               icon: Icon(Icons.refresh_outlined),
             ),
+          IconButton(
+            onPressed: _showMenu,
+            icon: Icon(Icons.more_vert_outlined),
+          ),
         ],
       ),
       body: StreamBuilder(
@@ -249,8 +258,9 @@ class _MobileHomePageState extends State<MobileHomePage> {
   }
 
   String _formatDate(DateTime date) {
-    return '${date.day.toString().padLeft(2, '0')}/'
-        '${date.month.toString().padLeft(2, '0')}/'
-        '${date.year}';
+    return date.formatDate();
+    // return '${date.day.toString().padLeft(2, '0')}/'
+    //     '${date.month.toString().padLeft(2, '0')}/'
+    //     '${date.year}';
   }
 }

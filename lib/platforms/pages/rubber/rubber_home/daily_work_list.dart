@@ -27,8 +27,6 @@ class _DailyWorkListState extends State<DailyWorkList> {
     RubberItemMenu.show(context, work, site: widget.site);
   }
 
-  void viewAll() {}
-
   ColorScheme get col => context.colorScheme;
 
   @override
@@ -47,7 +45,15 @@ class _DailyWorkListState extends State<DailyWorkList> {
                   ),
                 ),
                 const Spacer(),
-                TextButton(onPressed: viewAll, child: const Text('View All')),
+                // TextButton(onPressed: viewAll, child: const Text('View All')),
+                Text(
+                  'Records ${con.list.length}',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: .bold,
+                    color: context.colorScheme.onSurface,
+                  ),
+                ),
               ],
             ),
           ),
@@ -79,10 +85,19 @@ class _DailyWorkListState extends State<DailyWorkList> {
   Widget _dailyWorkItem(RubberDailyWork rubber) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final bgColor = rubber.paid
-        ? colorScheme.surfaceBright
-        : colorScheme.primaryContainer;
+    final isDark = theme.brightness == Brightness.dark;
 
+    final bgColor = rubber.paid
+        ? colorScheme.surfaceContainerLow
+        : isDark
+        ? const Color(0xFF244B35)
+        : const Color(0xFFE1F3E6);
+
+    final statusColor = rubber.paid
+        ? colorScheme.onSurfaceVariant
+        : isDark
+        ? const Color(0xFFB9E6C5)
+        : const Color(0xFF205C35);
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
       child: InkWell(
@@ -129,7 +144,15 @@ class _DailyWorkListState extends State<DailyWorkList> {
                   ],
                 ),
               ),
-              Expanded(child: Text(rubber.paid ? 'ရောင်းပြီး' : 'မရောင်းရသေး')),
+              Expanded(
+                child: Text(
+                  rubber.paid ? 'ရောင်းပြီး' : 'မရောင်းရသေး',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: statusColor,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
 
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
