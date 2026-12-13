@@ -36,7 +36,7 @@ class _MoneyHomeMenuState extends State<MoneyHomeMenu> {
                 style: TextStyle(fontSize: 16, fontWeight: .bold),
               ),
               subtitle: Text(
-                'Deleted Sized: ${con.db.state.deletedSize.fileSizeLabel()}',
+                'Deleted Count: ${con.db.state.deletedCount}\nDeleted Sized: ${con.db.state.deletedSize.fileSizeLabel()}',
                 style: TextStyle(fontSize: 12, fontWeight: .w300),
               ),
               onTap: con.db.state.deletedCount == 0
